@@ -1,3 +1,6 @@
+#ifndef __cdecl
+#define __cdecl
+#endif
 /* -----------------------------------------------------------------------
  * GGPO.net (http://ggpo.net)  -  Copyright 2009 GroundStorm Studios, LLC.
  *

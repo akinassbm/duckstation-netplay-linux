@@ -18,6 +18,7 @@ add_library(frontend-common
   imgui_manager.h
   imgui_netplay.cpp
   imgui_overlays.cpp
+  imgui_netplay.cpp
   imgui_overlays.h
   platform_misc.h
   postprocessing_chain.cpp
@@ -153,3 +154,4 @@ endif()
 add_custom_command(TARGET frontend-common POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/data" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
 )
+target_link_libraries(frontend-common PRIVATE ggpo-x enet)
