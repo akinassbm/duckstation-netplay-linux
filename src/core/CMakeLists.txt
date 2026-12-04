@@ -97,6 +97,9 @@ add_library(core
     spu.cpp
     spu.h
     system.cpp
+  netplay.cpp
+  netplay.h
+  netplay_packets.h
     system.h
     texture_replacements.cpp
     texture_replacements.h
@@ -183,3 +186,4 @@ endif()
 if(ENABLE_CHEEVOS)
   target_compile_definitions(core PRIVATE -DWITH_CHEEVOS=1)
 endif()
+target_link_libraries(core PRIVATE ggpo-x enet)

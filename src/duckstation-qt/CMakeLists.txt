@@ -104,6 +104,10 @@ set(SRCS
   inputbindingwidgets.cpp
   inputbindingwidgets.h
   mainwindow.cpp
+  netplaydialogs.cpp
+  netplaydialogs.h
+  createnetplaysessiondialog.ui
+  joinnetplaysessiondialog.ui
   mainwindow.h
   mainwindow.ui
   memorycardeditordialog.cpp

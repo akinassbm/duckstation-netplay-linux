@@ -402,7 +402,7 @@ Peer2PeerBackend::IncrementFrame(uint16_t checksum1)
     {
         auto max = _pendingCheckSums.rbegin()->first;
         auto diff = max - currentFrame;
-        maxDif = max(maxDif, diff);
+        maxDif = std::max(maxDif, diff);
         int oldChecksum = _pendingCheckSums[currentFrame];
         _pendingCheckSums[currentFrame] = cSum;
         sprintf_s<256>(buf, "Replace local checksum for frame %d: %d with %d, newest frame is %d, max diff %d\n",
@@ -413,14 +413,14 @@ Peer2PeerBackend::IncrementFrame(uint16_t checksum1)
             sprintf_s<256>(buf, "Changing frame %d in a rollback, but we've already sent frame %d\n", currentFrame, _confirmedCheckSumFrame);
 
             OutputDebugStringA(buf);
-            throw std::exception(buf);
+            throw std::runtime_error(buf);
         }
         if (diff >= (_sync.MaxPredictionFrames())) {
 
             sprintf_s<256>(buf, "diff is bigger than max prediction\n");
 
               OutputDebugStringA(buf);
-            throw std::exception(buf);
+            throw std::runtime_error(buf);
         }
     }
     else

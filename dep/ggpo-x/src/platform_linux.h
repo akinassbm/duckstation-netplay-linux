@@ -22,6 +22,7 @@ public:  // functions
    static ProcessID GetProcessID() { return getpid(); }
    static void AssertFailed(char *msg) { }
    static uint32 GetCurrentTimeMS();
+   static bool GetConfigBool(const char* name) { return false; }
 };
 
 #endif
