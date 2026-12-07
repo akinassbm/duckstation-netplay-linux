@@ -1440,6 +1440,15 @@ void Netplay::HandlePeerConnectionAsNonHost(ENetPeer* peer, s32 claimed_player_i
     return;
   }
 
+  // In traversal mode, simultaneous hole-punching can produce a duplicate incoming peer
+  // after our outgoing connection to a lower player ID has already been established.
+  if (s_peers[claimed_player_id].peer && s_peers[claimed_player_id].peer != peer)
+  {
+    Log_DevPrintf("Ignoring duplicate peer connection from player %d", claimed_player_id);
+    enet_peer_disconnect_now(peer, 0);
+    return;
+  }
+
   // the peer should match up, unless we're the one receiving the connection
   Assert(s_peers[claimed_player_id].peer == peer || claimed_player_id > s_player_id);
   if (s_peers[claimed_player_id].peer == peer)
